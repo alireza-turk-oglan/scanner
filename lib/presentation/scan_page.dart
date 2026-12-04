@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+
 import '../application/hardware_controller.dart';
 import '../application/page_edits.dart';
 import '../application/services.dart';
@@ -261,23 +263,23 @@ class _ScanPageState extends State<ScanPage> {
   Widget _settings(BuildContext context) {
     final dev = hw.selectedScanner;
     final scanning = s.phase == SessionPhase.scanning;
-    final isWia = dev?.driver == 'WIA';
-    final canStart = dev != null && isWia && !scanning && !s.atLimit;
+    final canStart = dev != null && !scanning && !s.atLimit;
     final isCard = s.profile.mode == ScanMode.idCard;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Text('تنظیمات اسکن', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
-        Text(dev == null ? 'اسکنری انتخاب نشده است. از بخش «دستگاه‌ها» انتخاب کنید.' : 'اسکنر: ${dev.name} (${dev.driver})'),
-        if (dev != null && !isWia)
-          const Padding(padding: EdgeInsets.only(top: 8), child: Text('اسکن با درایور TWAIN هنوز فعال نشده است. اگر دستگاه نسخه WIA هم دارد، آن را انتخاب کنید.')),
+        Text(dev == null ? 'اسکنری انتخاب نشده است. از بخش «دستگاه‌ها» انتخاب کنید.' : 'اسکنر: ${dev.name}'),
         const SizedBox(height: 12),
         if (isCard) ...[
           _dd<IdDocType>('نوع مدرک', s.idDoc, IdDocType.values, (d) => d.labelFa, (v) => s.update(() => s.idDoc = v)),
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Text(toPersianDigits('ناحیه اسکن: ${_mm(s.idScanMm.w)} × ${_mm(s.idScanMm.h)} میلی‌متر (قابل تغییر در تنظیمات)'), style: Theme.of(context).textTheme.bodySmall),
+            child: Text(
+              toPersianDigits('ناحیه اسکن: ${_mm(s.idScanMm.w)} × ${_mm(s.idScanMm.h)} میلی‌متر (قابل تغییر در تنظیمات)'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
           ),
         ] else
           _dd<ScanSource>('منبع اسکن', s.source, _sources, sourceFa, (v) => s.update(() => s.source = v)),

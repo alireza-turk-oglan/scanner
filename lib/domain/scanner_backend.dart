@@ -1,4 +1,4 @@
-/// قرارداد مشترک WIA و TWAIN. پیاده‌سازی واقعی در افزونه Native (مرحله ۲).
+/// قرارداد اسکنر (فقط WIA). پیاده‌سازی واقعی در افزونه Native.
 enum ScanSource { flatbed, adf, adfDuplex }
 enum ColorMode { color, gray, blackWhite }
 
@@ -21,7 +21,7 @@ class DeviceCapabilities {
 class ScannerDevice {
   const ScannerDevice(this.id, this.name, this.driver, {this.connected = true});
   final String id, name;
-  final String driver; // 'WIA' | 'TWAIN'
+  final String driver; // همیشه 'WIA'
   final bool connected;
 }
 
