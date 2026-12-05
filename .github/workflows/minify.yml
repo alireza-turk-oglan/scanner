@@ -15,6 +15,7 @@ permissions:
 jobs:
   minify:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v5
 
@@ -24,11 +25,10 @@ jobs:
             ! -name '*.g.dart' ! -name '*.freezed.dart' \
             -print0 | xargs -0 -r python3 .github/scripts/minify_dart.py
 
-      - name: Push to minified branch
+      - name: Push to main branch
         run: |
-          git config user.name  "github-actions[bot]"
+          git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -B minified
           git add -A
           git commit -m "Minified build from ${GITHUB_SHA::7}" || echo "nothing to commit"
-          git push -f origin minified
+          git push origin HEAD:main
