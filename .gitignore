@@ -37,6 +37,7 @@ migrate_working_dir/
 /coverage/
 /test/
 README1.md
+.metadata
 
 # Symbolication related
 app.*.symbols
