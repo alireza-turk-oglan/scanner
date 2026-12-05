@@ -39,22 +39,18 @@ class _ScannerAppState extends State<ScannerApp> {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: widget.settings,
-        builder: (context, _) => MaterialApp(
-          title: 'اسکنر فارسی',
-          debugShowCheckedModeBanner: false,
-          theme: buildTheme(Brightness.light),
-          darkTheme: buildTheme(Brightness.dark),
-          themeMode: widget.settings.themeMode,
-          locale: const Locale('fa', 'IR'),
-          supportedLocales: const [Locale('fa', 'IR')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (c, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
-          home: AppShell(hw: _hw, backend: _backend, services: _services),
-        ),
-      );
+    listenable: widget.settings,
+    builder: (context, _) => MaterialApp(
+      title: 'اسکنر فارسی',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: widget.settings.themeMode,
+      locale: const Locale('fa', 'IR'),
+      supportedLocales: const [Locale('fa', 'IR')],
+      localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+      builder: (c, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+      home: AppShell(hw: _hw, backend: _backend, services: _services),
+    ),
+  );
 }
